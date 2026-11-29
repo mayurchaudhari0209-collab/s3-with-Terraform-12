@@ -1,0 +1,11 @@
+aws_region   = "us-east-1"
+project_name = "cloud-fun-facts"
+environment  = "prod"
+
+# Bedrock model for the witty version (enable access in the Bedrock console first)
+bedrock_model_id = "anthropic.claude-3-haiku-20240307-v1:0"
+
+extra_tags = {
+  Owner   = "your-name"
+  Purpose = "cloud-fun-facts"
+}

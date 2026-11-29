@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cloud Fun Facts — The Capsule Machine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <div class="sun" id="sun"></div>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+    <div class="cloud c4"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="rain" id="rain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <p class="logo"><span class="logo-mark">☁️</span> Cloud Fun Facts</p>
+    <nav class="topnav">
+      <a href="#machine-section">Machine</a>
+      <a href="#collection-section">Collection</a>
+      <a href="#how-section">How it works</a>
+    </nav>
+    <p class="topbar-badge">Serverless · AWS</p>
+  </header>
+
+  <main class="stage">
+    <section class="hero">
+      <p class="eyebrow">AWS Builder Project · Lambda × DynamoDB × Bedrock</p>
+      <h1>The Cloud Capsule Machine</h1>
+      <p class="lede">A gacha machine with a cloud inside. Pick a flavour, spin the knob, crack the capsule — every capsule holds a real cloud fact, served serverlessly.</p>
+
+      <div class="modes" role="group" aria-label="Fact flavour">
+        <button class="mode-card active" type="button" data-mode="basic">
+          <span class="mode-icon">🎈</span>
+          <span class="mode-title">Classic</span>
+          <span class="mode-stack">Lambda + API Gateway</span>
+          <span class="mode-desc">The original. A fact straight from the function.</span>
+        </button>
+        <button class="mode-card" type="button" data-mode="db">
+          <span class="mode-icon">🗄️</span>
+          <span class="mode-title">From the Vault</span>
+          <span class="mode-stack">DynamoDB + Lambda</span>
+          <span class="mode-desc">Facts stored in a real database, drawn at random.</span>
+        </button>
+        <button class="mode-card" type="button" data-mode="witty">
+          <span class="mode-icon">🤖</span>
+          <span class="mode-title">Witty AI</span>
+          <span class="mode-stack">Amazon Bedrock</span>
+          <span class="mode-desc">A fact, remixed by AI into a witty one-liner.</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="machine-grid" id="machine-section">
+      <div class="machine" id="machine">
+        <div class="dome" id="dome" title="Psst… double-click me">
+          <span class="cap red"></span><span class="cap blue"></span><span class="cap green"></span>
+          <span class="cap yellow"></span><span class="cap pink"></span><span class="cap purple"></span>
+          <span class="cap orange"></span><span class="cap teal"></span><span class="cap red"></span>
+          <span class="cap blue"></span><span class="cap gold"></span><span class="cap green"></span>
+          <span class="cap pink"></span><span class="cap yellow"></span>
+          <div class="dome-shine"></div>
+        </div>
+        <div class="machine-neck"><span class="screw"></span><span class="neck-plate">FUN FACTS · EST. 2026</span><span class="screw"></span></div>
+        <div class="machine-body">
+          <div class="knob-ring" id="knobRing">
+            <button class="knob" id="spinBtn" type="button" aria-label="Spin for a fun fact">
+              <span class="knob-star">★</span>
+            </button>
+          </div>
+          <p class="knob-label">Spin the knob</p>
+          <div class="machine-meta">
+            <span class="price-tag">1 spin · free forever</span>
+            <span class="coin-slot" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="tray">
+          <div class="tray-flap"></div>
+          <button class="capsule" id="capsule" type="button" hidden aria-label="Open your capsule">
+            <span class="cap-top"></span><span class="cap-bottom"></span>
+          </button>
+          <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+          <p class="tray-hint" id="trayHint">Your capsule drops here</p>
+        </div>
+      </div>
+
+      <div class="fact-panel">
+        <article class="fact-card placeholder" id="factCard">
+          <p class="fact-tag" id="factTag">🎈 Classic</p>
+          <p class="fact-text" id="factText">No capsule cracked yet. Give the knob a spin — your first fact is waiting inside the dome.</p>
+          <p class="fact-source" id="factSource">Tip: rare aurora capsules and golden capsules hide in the mix.</p>
+          <div class="fact-actions">
+            <button class="btn" id="againBtn" type="button">Spin the machine</button>
+            <button class="btn ghost" id="copyBtn" type="button" hidden>Copy fact</button>
+          </div>
+        </article>
+
+        <div class="rarity-card">
+          <p class="rarity-title">What's in the dome?</p>
+          <ul class="rarity-list">
+            <li><span class="dot common"></span> Common capsules — classic cloud facts</li>
+            <li><span class="dot rare"></span> Aurora capsules — rarer, deeper cuts · ~1 in 7</li>
+            <li><span class="dot golden"></span> Golden capsules — the rarest drops · ~1 in 16</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="collection" id="collection-section">
+      <div class="collection-head">
+        <h2>Your capsule collection</h2>
+        <p class="collection-count"><span id="seenCount">0</span> / 24 facts discovered</p>
+      </div>
+      <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="shelf" id="shelf">
+        <p class="shelf-empty" id="shelfEmpty">Cracked capsules will line up here. Click one to re-read its fact.</p>
+      </div>
+    </section>
+
+    <section class="how" id="how-section">
+      <h2>How it works</h2>
+      <div class="how-grid">
+        <div class="how-card"><p class="how-num">1</p><h3>You spin</h3><p>This page, hosted on AWS Amplify, calls the API the moment you hit the knob.</p></div>
+        <div class="how-card"><p class="how-num">2</p><h3>API Gateway routes</h3><p>A public HTTP API receives the request and hands it to Lambda — no servers anywhere.</p></div>
+        <div class="how-card"><p class="how-num">3</p><h3>Lambda fetches</h3><p>The function serves a fact from its built-in list or draws one from DynamoDB.</p></div>
+        <div class="how-card"><p class="how-num">4</p><h3>Bedrock remixes</h3><p>In Witty AI mode, Amazon Bedrock rewrites the fact as a sharp one-liner.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Built with Terraform · Lambda + API Gateway serve the facts · DynamoDB stores them · Bedrock makes them witty · Amplify hosts this page</p>
+    <p class="footer-note">Secrets live here: type <kbd>cloud</kbd> anywhere, click the sun, double-click the dome — or just press <kbd>Space</kbd> to spin. 🌤️</p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
